@@ -1,0 +1,88 @@
+HƯỚNG DẪN ĐƯA SẢN PHẨM LÊN INTERNET BẰNG GITHUB PAGES (MIỄN PHÍ)
+
+MỤC TIÊU
+Sau khi hoàn tất, giáo viên có một đường dẫn dạng:
+https://TEN-TAI-KHOAN.github.io/escape-room-hydrocarbon/
+Học sinh mở đường dẫn bằng điện thoại, không cần cài app.
+
+A. CHUẨN BỊ
+1. Tạo/đăng nhập tài khoản GitHub tại https://github.com/
+2. Tải và giải nén gói Escape_Room_Hydrocarbon_Hoa_11_Ban_mo_rong.zip.
+3. Giữ nguyên cấu trúc:
+   index.html
+   .nojekyll
+   models/
+      methane.glb, ethane.glb, propane.glb, butane.glb,
+      ethene.glb, propene.glb, ethyne.glb, benzene.glb, toluene.glb
+   docs/
+   ngan_hang_20_cau_hoi.csv
+Không đổi tên thư mục models hoặc tên các file GLB vì trang web đang gọi đúng đường dẫn này.
+
+B. TẠO KHO MÃ NGUỒN (REPOSITORY)
+1. Trên GitHub, chọn New repository.
+2. Đặt tên: escape-room-hydrocarbon
+3. Chọn Public (GitHub Free cần repository public để dùng GitHub Pages miễn phí).
+4. Chọn Add a README file nếu muốn, sau đó Create repository.
+
+C. TẢI SẢN PHẨM LÊN
+1. Mở repository vừa tạo.
+2. Chọn Add file > Upload files.
+3. Mở thư mục đã giải nén trên máy tính; chọn TOÀN BỘ nội dung bên trong thư mục sản phẩm, không tải riêng file ZIP.
+4. Kéo thả index.html, .nojekyll, thư mục models, docs và file CSV lên vùng tải.
+5. Chọn Commit changes.
+
+D. BẬT GITHUB PAGES
+1. Trong repository, chọn Settings.
+2. Chọn Pages ở thanh bên.
+3. Trong Build and deployment, chọn Deploy from a branch.
+4. Branch: main; Folder: /(root).
+5. Chọn Save.
+6. Chờ GitHub xây dựng trang. Tải lại trang Settings > Pages để xem thông báo Published và URL.
+7. URL thường có dạng:
+   https://TEN-TAI-KHOAN.github.io/escape-room-hydrocarbon/
+8. Mở URL đó trên máy tính trước. Sau đó mở bằng điện thoại.
+GitHub Pages trên GitHub Free hỗ trợ site từ repository public và hỗ trợ HTTPS. Tên mục cài đặt có thể thay đổi theo giao diện GitHub.
+
+E. KIỂM TRA 3D VÀ AR
+1. Dùng URL HTTPS do GitHub Pages cấp; không mở file index.html trực tiếp bằng file:// khi kiểm tra AR.
+2. Android:
+   - Mở URL bằng Chrome.
+   - Chọn phòng có mô hình, chờ mô hình 3D tải xong.
+   - Chạm nút "Xem trong không gian thực (AR)".
+   - Thiết bị cần hỗ trợ ARCore và có Google Play Services for AR phù hợp.
+3. iPhone/iPad:
+   - Mở URL bằng Safari.
+   - Chạm nút AR nếu thiết bị hỗ trợ Quick Look.
+   - iOS có thể mở chế độ xem AR gốc; khả năng hiển thị phụ thuộc phiên bản hệ điều hành và thiết bị.
+4. Nếu nút AR không hiện:
+   - Kiểm tra URL bắt đầu bằng https://.
+   - Thử Chrome trên Android hoặc Safari trên iOS.
+   - Kiểm tra thiết bị có hỗ trợ AR không.
+   - Dùng chế độ 3D làm phương án dự phòng; không kết luận rằng mô hình 3D bị lỗi chỉ vì AR không khả dụng.
+5. Thử từng mô hình GLB. Nếu một mô hình không tải, kiểm tra đường dẫn chữ thường/chữ hoa và file GLB đã được tải lên đầy đủ.
+
+F. KIỂM TRA TỐI THIỂU TRƯỚC KHI PHÁT CHO HỌC SINH
+[ ] Trang chủ mở được trên điện thoại.
+[ ] Nhập mã học sinh/nhóm và lớp được.
+[ ] Mở tuần tự được cả 5 phòng.
+[ ] Mỗi phòng có 4 câu hỏi.
+[ ] Điểm từng phòng tối đa 20; tổng tối đa 100.
+[ ] Mô hình 3D xoay/phóng to được.
+[ ] Thử AR trên ít nhất 1 Android tương thích.
+[ ] Thử Quick Look trên iPhone/iPad nếu lớp có thiết bị.
+[ ] Xuất CSV và mở được bằng Excel/Google Sheets.
+[ ] Kiểm tra nội dung câu hỏi và đáp án chuyên môn lần cuối.
+
+G. LƯU Ý QUAN TRỌNG VỀ DỮ LIỆU
+- Kết quả hiện lưu trên trình duyệt của từng thiết bị. Không tự động tập hợp về tài khoản giáo viên.
+- Khi học sinh chơi theo nhóm, nhóm tải CSV hoặc giáo viên thu kết quả qua Google Forms.
+- Không yêu cầu học sinh nhập thông tin nhạy cảm; dùng mã học sinh/mã nhóm.
+- Giữ bản sao file CSV gốc, không chỉnh sửa dữ liệu gốc trước khi phân tích.
+
+TÀI LIỆU KỸ THUẬT CHÍNH THỨC
+- GitHub Pages: https://docs.github.com/en/pages
+- HTTPS GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
+- model-viewer AR: https://modelviewer.dev/docs/index.html#augmentedreality
+- Google ARCore / Scene Viewer: https://developers.google.com/ar/develop/scene-viewer
+
+Nếu giáo viên muốn tôi trực tiếp thực hiện thao tác xuất bản lên tài khoản GitHub, cần kết nối GitHub với ChatGPT trước; sau đó tôi có thể tiếp tục theo quyền được cấp.
