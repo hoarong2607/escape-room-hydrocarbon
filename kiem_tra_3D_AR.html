@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra mô hình 3D và AR – Hydrocarbon</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>body{font:16px system-ui;background:#0b1726;color:#eef6ff;margin:0;padding:20px;max-width:850px;margin:auto}section{background:#152a40;border:1px solid #34516e;padding:16px;border-radius:14px;margin:14px 0}select{padding:10px;border-radius:8px}model-viewer{width:100%;height:340px;background:#203b56;border-radius:12px}button{padding:12px;border:0;border-radius:9px;background:#65d5ff;font-weight:bold}.muted{color:#bdd0e3}</style></head><body>
+<h1>Kiểm tra mô hình phân tử 3D – AR</h1><p class="muted">Dùng trang này sau khi xuất bản lên HTTPS. Chọn phân tử, xoay mô hình 3D, sau đó thử nút AR trên thiết bị tương thích.</p>
+<section><label for="mol">Chọn phân tử: </label><select id="mol"><option value="ethane" selected>Ethane</option><option value="methane">Methane</option><option value="propane">Propane</option><option value="butane">Butane</option><option value="ethene">Ethene</option><option value="propene">Propene</option><option value="ethyne">Ethyne</option><option value="benzene">Benzene</option><option value="toluene">Toluene</option></select></section>
+<section><model-viewer id="viewer" src="./models/ethane.glb" alt="Mô hình phân tử ethane" camera-controls auto-rotate ar ar-modes="scene-viewer webxr quick-look" shadow-intensity="1"><button slot="ar-button">Xem trong không gian thực (AR)</button></model-viewer><p id="status" class="muted">Đang tải mô hình…</p></section>
+<section><b>Kiểm tra nhanh</b><ul><li>Trang có HTTPS chưa?</li><li>Mô hình có xuất hiện và xoay được không?</li><li>Nút AR có xuất hiện trên thiết bị hỗ trợ không?</li><li>Khi chạm AR, thiết bị có cho phép đặt mô hình vào không gian thực không?</li></ul></section>
+<script>
+const v=document.querySelector('#viewer'),s=document.querySelector('#status'),sel=document.querySelector('#mol');
+async function loadModel(name){
+ const url=new URL('./models/'+name+'.glb',window.location.href);
+ s.textContent='Đang kiểm tra tệp: '+url.href;
+ try{
+  const response=await fetch(url,{method:'GET',cache:'no-store'});
+  if(!response.ok){s.textContent='LỖI HTTP '+response.status+'. Trình duyệt không tìm thấy/tải được tệp GLB tại: '+url.href+' . Hãy kiểm tra thư mục models đã nằm cùng cấp với trang HTML trên GitHub chưa.';return;}
+  const type=(response.headers.get('content-type')||'').toLowerCase();
+  if(type.includes('text/html')){s.textContent='Sai đường dẫn: máy chủ trả về HTML thay vì GLB. Đường dẫn đang gọi: '+url.href;return;}
+  v.src=url.href;v.alt='Mô hình phân tử '+name;s.textContent='Đã tìm thấy tệp GLB ('+response.headers.get('content-length')+' bytes). Đang dựng mô hình 3D…';
+ }catch(err){s.textContent='Không truy cập được tệp GLB. Kiểm tra Internet/HTTPS và đường dẫn: '+url.href+' ('+err.message+')';}
+}
+sel.addEventListener('change',e=>loadModel(e.target.value));
+v.addEventListener('load',()=>s.textContent='Tải mô hình thành công. Có thể xoay mô hình 3D và thử AR nếu thiết bị hỗ trợ.');
+v.addEventListener('error',()=>s.textContent='Tệp đã được gọi nhưng model-viewer không đọc được GLB. Hãy thử tải trực tiếp đường dẫn GLB để kiểm tra tệp.');
+loadModel(sel.value);
+</script></body></html>

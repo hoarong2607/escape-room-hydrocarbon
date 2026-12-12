@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape Room Hydrocarbon – Hóa học 11</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#071321;--panel:#12253a;--panel2:#0c1d30;--line:#28445f;--txt:#eff7ff;--muted:#b4c6d9;--cyan:#63d4ff;--green:#46d6a0;--red:#ff8181;--gold:#ffd477}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#163e5a 0,#0b1b2c 42%,#071321 100%);font:16px/1.55 system-ui,Arial;color:var(--txt)}
+main{max-width:1080px;margin:auto;padding:22px 15px 60px}.hero{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#143b59,#14243b);box-shadow:0 18px 45px #0005}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.12em;font-size:12px}h1{font-size:clamp(27px,5vw,46px);line-height:1.12;margin:10px 0}h2{margin:0 0 12px}h3{margin:0 0 8px}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #3a6787;background:#153954;border-radius:99px;padding:4px 10px;color:#c9efff;font-size:13px}
+.panel{background:linear-gradient(145deg,#142b43,#0e2033);border:1px solid var(--line);border-radius:18px;padding:20px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#0b1c2d;border:1px solid var(--line);padding:13px;border-radius:13px}
+input,select{width:100%;background:#081726;color:var(--txt);border:1px solid #36516c;border-radius:10px;padding:12px;margin:7px 0 14px;font:inherit}
+button,.btn{background:var(--cyan);color:#062034;border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.secondary,.btn.secondary{background:#25445f;color:#eaf6ff;border:1px solid #41617e}button:disabled{opacity:.45;cursor:not-allowed}
+.roommap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px;margin-top:14px}.roomtile{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b1c2d;text-align:left;color:var(--txt);display:block;width:100%}.roomtile strong{display:block;color:var(--cyan)}.roomtile small{color:var(--muted)}.roomtile.locked{opacity:.5}
+#game{display:none}.roomview{display:none}.roomview.active{display:block}.qbox{border:1px solid var(--line);border-radius:15px;padding:17px;background:#0b1b2c;margin:15px 0}.choice{display:block;padding:11px;border:1px solid #314d68;border-radius:10px;margin:8px 0;cursor:pointer}.choice input{width:auto;margin:0 9px 0 0}.feedback{min-height:25px;font-weight:700;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+model-viewer{width:100%;height:290px;background:radial-gradient(#25445f,#0a1b2b);border-radius:14px;border:1px solid #35516b;--poster-color:transparent}
+.modelcard{background:#0a1b2b;border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}
+.progress{height:10px;background:#071321;border-radius:99px;overflow:hidden;border:1px solid var(--line)}.progress span{display:block;height:100%;background:linear-gradient(90deg,#36bdc8,#48dfa0);width:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.success{border-color:#267c62;background:#0b3029}.notice{font-size:13px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);margin-top:30px}
+@media(max-width:600px){main{padding:12px}.hero,.panel{padding:16px}model-viewer{height:240px}}
+</style></head>
+<body><main>
+<section class="hero">
+<div class="eyebrow">HỌC LIỆU SỐ · HÓA HỌC 11</div>
+<h1>HÀNH TRÌNH GIẢI CỨU<br>PHÒNG THÍ NGHIỆM HYDROCARBON</h1>
+<p>Escape Room tích hợp mô hình phân tử 3D và trải nghiệm AR</p>
+<div class="grid">
+<div class="stat"><span class="muted">Cấu trúc</span><br><b>5 căn phòng · 20 thử thách</b></div>
+<div class="stat"><span class="muted">Điểm tối đa</span><br><b>100 điểm</b></div>
+<div class="stat"><span class="muted">Chủ đề</span><br><b>Alkane – Alkene – Alkyne – Arene</b></div>
+</div>
+</section>
+
+<section class="panel" id="identity">
+<h2>Thông tin người chơi</h2>
+<div class="grid">
+<div><label>Mã học sinh / mã nhóm</label><input id="student" placeholder="Ví dụ: 11A1-N1"></div>
+<div><label>Lớp</label><input id="className" placeholder="Ví dụ: 11A1"></div>
+</div>
+<label>Họ tên hoặc tên các thành viên (không bắt buộc nếu dùng mã)</label><input id="names" placeholder="Nhập tên người chơi">
+<div class="actions"><button onclick="begin()">Vào phòng thí nghiệm</button><button class="secondary" onclick="resume()">Tiếp tục lượt chơi đã lưu</button></div>
+<p class="notice">Dữ liệu được lưu trên trình duyệt của thiết bị đang sử dụng. Giáo viên có thể xuất CSV sau khi hoàn thành. Không nhập thông tin nhạy cảm.</p>
+</section>
+
+<section class="panel" id="game">
+<div class="grid">
+<div><span class="pill" id="roomBadge">Bản đồ nhiệm vụ</span><h2 id="roomHeading">Bản đồ 5 căn phòng</h2></div>
+<div><b>Điểm hiện tại: <span id="totalScore">0</span>/100</b><div class="progress"><span id="progressBar"></span></div></div>
+</div>
+<div class="roommap" id="roommap"></div>
+<div id="roomArea"></div>
+<div class="actions"><button class="secondary" onclick="showMap()">← Bản đồ</button><button class="secondary" onclick="exportCSV()">Xuất kết quả CSV</button><button class="secondary" onclick="window.print()">In kết quả</button></div>
+</section>
+
+<section class="panel" id="teacher">
+<h2>Khu vực giáo viên</h2>
+<p class="muted">Xuất dữ liệu lượt chơi hiện tại trên thiết bị. Nếu học sinh chơi trên nhiều thiết bị, cần thu CSV từng nhóm hoặc dùng biểu mẫu trực tuyến để tập hợp dữ liệu.</p>
+<div class="actions"><button onclick="exportCSV()">Tải dữ liệu CSV</button><button class="secondary" onclick="resetAll()">Xóa lượt chơi trên thiết bị này</button></div>
+</section>
+<footer>
+<b>Lưu ý triển khai:</b> mô hình 3D/AR cần trình duyệt có Internet để tải thư viện model-viewer. AR yêu cầu trang được triển khai qua HTTPS và thiết bị hỗ trợ AR (Android/ iOS tương thích). Nút AR có thể không xuất hiện trên mọi thiết bị. Đây là học liệu hỗ trợ ôn tập, không thay thế hướng dẫn an toàn phòng thí nghiệm.
+</footer>
+</main>
+<script>
+const Q=[{"id": 1, "room": "r1", "title": "Cánh cổng Carbon – Alkane", "question": "Alkane mạch hở có công thức chung nào?", "choices": ["CₙH₂ₙ", "CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂", "CₙHₙ"], "answer": 1, "explanation": "Alkane mạch hở có công thức chung CₙH₂ₙ₊₂.", "model": "methane", "points": 5}, {"id": 2, "room": "r1", "title": "Cánh cổng Carbon – Alkane", "question": "Một alkane có 3 nguyên tử carbon. Công thức phân tử của chất là gì?", "choices": ["C₃H₆", "C₃H₈", "C₃H₄", "C₃H₁₀"], "answer": 1, "explanation": "Thay n = 3 vào CₙH₂ₙ₊₂, thu được C₃H₈ (propane).", "model": "propane", "points": 5}, {"id": 3, "room": "r1", "title": "Cánh cổng Carbon – Alkane", "question": "Tên thay thế của CH₃–CH₂–CH₃ là gì?", "choices": ["Ethane", "Propane", "Butane", "Methane"], "answer": 1, "explanation": "Mạch chính có ba nguyên tử carbon nên tên là propane.", "model": "propane", "points": 5}, {"id": 4, "room": "r1", "title": "Cánh cổng Carbon – Alkane", "question": "Alkane nào bắt đầu xuất hiện đồng phân cấu tạo?", "choices": ["Methane", "Ethane", "Propane", "Butane"], "answer": 3, "explanation": "Butane C₄H₁₀ có hai đồng phân cấu tạo: butane và 2-methylpropane.", "model": "butane", "points": 5}, {"id": 5, "room": "r2", "title": "Mê cung liên kết – Alkene và Alkyne", "question": "Trong phân tử alkene mạch hở có một liên kết đôi C=C, liên kết đặc trưng là gì?", "choices": ["C–C", "C=C", "C≡C", "C=O"], "answer": 1, "explanation": "Alkene chứa một liên kết đôi carbon-carbon.", "model": "ethene", "points": 5}, {"id": 6, "room": "r2", "title": "Mê cung liên kết – Alkene và Alkyne", "question": "Công thức chung của alkene mạch hở có một liên kết đôi là gì?", "choices": ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙHₙ"], "answer": 1, "explanation": "Alkene mạch hở có một liên kết đôi có công thức CₙH₂ₙ.", "model": "propene", "points": 5}, {"id": 7, "room": "r2", "title": "Mê cung liên kết – Alkene và Alkyne", "question": "Chất nào có liên kết ba giữa hai nguyên tử carbon?", "choices": ["Ethane", "Ethene", "Ethyne", "Propane"], "answer": 2, "explanation": "Ethyne (acetylene) có cấu tạo H–C≡C–H.", "model": "ethyne", "points": 5}, {"id": 8, "room": "r2", "title": "Mê cung liên kết – Alkene và Alkyne", "question": "Đặc điểm nào đúng về liên kết đôi C=C trong alkene?", "choices": ["Có thể quay tự do quanh trục liên kết", "Không thể quay tự do như liên kết đơn", "Chỉ gồm một liên kết sigma", "Không có liên kết pi"], "answer": 1, "explanation": "Liên kết đôi gồm một liên kết sigma và một liên kết pi; sự quay bị hạn chế, là cơ sở của đồng phân hình học khi phù hợp.", "model": "ethene", "points": 5}, {"id": 9, "room": "r3", "title": "Mật mã phản ứng – Tính chất hóa học", "question": "Phản ứng đặc trưng thường gặp của alkane là phản ứng nào?", "choices": ["Phản ứng cộng", "Phản ứng thế", "Phản ứng trùng hợp", "Phản ứng ester hóa"], "answer": 1, "explanation": "Alkane thường tham gia phản ứng thế với halogen trong điều kiện thích hợp.", "model": "butane", "points": 5}, {"id": 10, "room": "r3", "title": "Mật mã phản ứng – Tính chất hóa học", "question": "Ethene làm mất màu dung dịch bromine do phản ứng nào?", "choices": ["Phản ứng thế", "Phản ứng cộng", "Phản ứng tách", "Phản ứng trung hòa"], "answer": 1, "explanation": "Ethene cộng bromine vào liên kết đôi, làm mất màu dung dịch bromine.", "model": "ethene", "points": 5}, {"id": 11, "room": "r3", "title": "Mật mã phản ứng – Tính chất hóa học", "question": "Sản phẩm chính khi hydrogen hóa ethene hoàn toàn là chất nào?", "choices": ["Ethane", "Ethyne", "Ethanol", "Methane"], "answer": 0, "explanation": "Ethene cộng H₂ (xúc tác thích hợp) tạo ethane.", "model": "ethene", "points": 5}, {"id": 12, "room": "r3", "title": "Mật mã phản ứng – Tính chất hóa học", "question": "Monomer dùng để điều chế polyethylene bằng phản ứng trùng hợp là gì?", "choices": ["Ethane", "Ethene", "Ethyne", "Benzene"], "answer": 1, "explanation": "Nhiều phân tử ethene liên kết tạo mạch polyethylene.", "model": "ethene", "points": 5}, {"id": 13, "room": "r4", "title": "Bí mật vòng benzene – Arene", "question": "Công thức phân tử của benzene là gì?", "choices": ["C₆H₆", "C₆H₁₂", "C₆H₁₄", "C₇H₈"], "answer": 0, "explanation": "Benzene có công thức phân tử C₆H₆.", "model": "benzene", "points": 5}, {"id": 14, "room": "r4", "title": "Bí mật vòng benzene – Arene", "question": "Mô tả nào phù hợp với cấu trúc benzene?", "choices": ["Mạch hở có ba liên kết ba", "Vòng sáu carbon phẳng với hệ electron pi liên hợp", "Vòng no chỉ có liên kết đơn", "Mạch thẳng có hai liên kết đôi"], "answer": 1, "explanation": "Benzene có vòng sáu carbon phẳng, các electron pi liên hợp delocalized trên vòng.", "model": "benzene", "points": 5}, {"id": 15, "room": "r4", "title": "Bí mật vòng benzene – Arene", "question": "Phản ứng đặc trưng của benzene là phản ứng nào?", "choices": ["Phản ứng cộng dễ dàng", "Phản ứng thế electrophile trên vòng thơm", "Phản ứng trùng hợp", "Phản ứng thủy phân"], "answer": 1, "explanation": "Benzene thường ưu tiên phản ứng thế để bảo toàn hệ thơm.", "model": "benzene", "points": 5}, {"id": 16, "room": "r4", "title": "Bí mật vòng benzene – Arene", "question": "Toluene có công thức phân tử nào?", "choices": ["C₆H₆", "C₇H₈", "C₈H₁₀", "C₇H₁₄"], "answer": 1, "explanation": "Toluene là methylbenzene, có công thức C₇H₈.", "model": "toluene", "points": 5}, {"id": 17, "room": "r5", "title": "Trung tâm giải cứu – Vận dụng tổng hợp", "question": "Một hydrocarbon có công thức C₄H₈ và mạch hở, chứa một liên kết đôi. Chất thuộc dãy nào?", "choices": ["Alkane", "Alkene", "Alkyne", "Arene"], "answer": 1, "explanation": "CₙH₂ₙ là công thức alkene mạch hở có một liên kết đôi.", "model": "ethene", "points": 5}, {"id": 18, "room": "r5", "title": "Trung tâm giải cứu – Vận dụng tổng hợp", "question": "Chất nào phù hợp để làm nguyên liệu điều chế polyethylene?", "choices": ["Benzene", "Ethene", "Methane", "Toluene"], "answer": 1, "explanation": "Ethene có liên kết đôi, tham gia phản ứng trùng hợp tạo polyethylene.", "model": "ethene", "points": 5}, {"id": 19, "room": "r5", "title": "Trung tâm giải cứu – Vận dụng tổng hợp", "question": "Khi đánh giá nguy cơ hóa chất, lựa chọn nào đúng với benzene?", "choices": ["Có thể ngửi trực tiếp để nhận biết", "Benzene là chất độc, cần tránh tiếp xúc và tuân thủ quy trình an toàn", "Có thể dùng benzene làm dung môi trong lớp học", "Benzene hoàn toàn không nguy hiểm"], "answer": 1, "explanation": "Benzene là chất độc và chất gây ung thư; không tổ chức cho học sinh tiếp xúc trực tiếp.", "model": "benzene", "points": 5}, {"id": 20, "room": "r5", "title": "Trung tâm giải cứu – Vận dụng tổng hợp", "question": "Một mẫu hydrocarbon làm mất màu dung dịch bromine trong điều kiện thích hợp. Kết luận nào phù hợp nhất?", "choices": ["Chắc chắn là alkane", "Có thể chứa liên kết không no như C=C hoặc C≡C; cần thêm dữ kiện để kết luận", "Chắc chắn là benzene", "Chắc chắn không phải hydrocarbon"], "answer": 1, "explanation": "Mất màu bromine có thể gợi ý liên kết không no; không đủ để định danh duy nhất chất.", "model": "ethyne", "points": 5}];
+const rooms=[
+{id:'r1',name:'Cánh cổng Carbon',sub:'Alkane',desc:'Khôi phục hồ sơ các hydrocarbon no mạch hở.',models:['methane','ethane','propane','butane']},
+{id:'r2',name:'Mê cung liên kết',sub:'Alkene – Alkyne',desc:'Giải mã liên kết đôi, liên kết ba và hình học phân tử.',models:['ethene','propene','ethyne']},
+{id:'r3',name:'Mật mã phản ứng',sub:'Phản ứng đặc trưng',desc:'Dựa vào cấu tạo để giải thích các phản ứng hóa học.',models:['ethene','butane']},
+{id:'r4',name:'Bí mật vòng benzene',sub:'Arene',desc:'Khám phá cấu trúc vòng thơm và tính chất của arene.',models:['benzene','toluene']},
+{id:'r5',name:'Trung tâm giải cứu',sub:'Vận dụng tổng hợp',desc:'Vận dụng kiến thức hydrocarbon trong tình huống thực tiễn.',models:['propene','ethyne','benzene']}
+];
+let state={student:'',className:'',names:'',answers:{},scores:{},unlocked:0,done:{}};
+const $=id=>document.getElementById(id);
+function load(){try{let s=JSON.parse(localStorage.getItem('hydrocarbonEscapeV2'));if(s)state=s}catch(e){}}
+function save(){localStorage.setItem('hydrocarbonEscapeV2',JSON.stringify(state));renderStats()}
+function begin(){state.student=$('student').value.trim();state.className=$('className').value.trim();state.names=$('names').value.trim();if(!state.student){alert('Vui lòng nhập mã học sinh hoặc mã nhóm.');return}save();$('game').style.display='block';$('identity').classList.add('hidden');showMap()}
+function resume(){load();$('student').value=state.student||'';$('className').value=state.className||'';$('names').value=state.names||'';if(!state.student){alert('Chưa có lượt chơi được lưu trên thiết bị này.');return}begin()}
+function renderStats(){let score=Object.values(state.scores).reduce((a,b)=>a+b,0);$('totalScore').textContent=score;$('progressBar').style.width=(score)+'%'}
+function showMap(){
+ $('roomHeading').textContent='Bản đồ 5 căn phòng';$('roomBadge').textContent='Bản đồ nhiệm vụ';$('roomArea').innerHTML='';
+ $('roommap').innerHTML=rooms.map((r,i)=>{let open=i<=state.unlocked;let complete=!!state.done[r.id];return `<button class="roomtile ${open?'':'locked'}" ${open?`onclick="openRoom(${i})"`:'disabled'}><strong>${complete?'✓ ':''}PHÒNG ${i+1}: ${r.name}</strong><small>${r.sub} · ${open?'Đã mở khóa':'Đang khóa'}</small></button>`}).join('');
+ renderStats();
+}
+function openRoom(index){
+ if(index>state.unlocked)return;
+ const r=rooms[index], qs=Q.filter(q=>q.room===r.id);
+ $('roomHeading').textContent=`Phòng ${index+1}: ${r.name}`;$('roomBadge').textContent=r.sub;
+ $('roomArea').innerHTML=`<div class="qbox"><h2>${r.name}</h2><p>${r.desc}</p><div class="modelcard"><b>Trạm quan sát phân tử 3D – AR</b><p class="notice">Chọn mô hình, xoay bằng thao tác kéo; dùng nút AR trên mô hình khi thiết bị hỗ trợ.</p><div class="grid">${r.models.map(m=>`<div><div class="pill">${pretty(m)}</div><model-viewer src="models/${m}.glb" alt="Mô hình phân tử ${pretty(m)}" camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="0.8" exposure="1" environment-image="neutral"><button slot="ar-button" class="arbutton">Xem trong không gian thực (AR)</button></model-viewer></div>`).join('')}</div></div></div>`+
+ qs.map((q,i)=>questionHTML(q,i)).join('')+
+ `<div class="qbox ${state.done[r.id]?'success':''}" id="roomfinish"><h3>${state.done[r.id]?'Đã hoàn thành căn phòng':'Hoàn thành căn phòng'}</h3><p id="roomscore">${state.done[r.id]?'Điểm căn phòng: '+(state.scores[r.id]||0)+'/20':'Trả lời đúng cả 4 thử thách để mở căn phòng tiếp theo.'}</p></div>`;
+ $('roommap').innerHTML='';$('roomArea').scrollIntoView({behavior:'smooth'});
+}
+function pretty(m){return ({methane:'Methane',ethane:'Ethane',propane:'Propane',butane:'Butane',ethene:'Ethene',propene:'Propene',ethyne:'Ethyne',benzene:'Benzene',toluene:'Toluene'})[m]||m}
+function questionHTML(q,i){
+ let chosen=state.answers[q.id];let locked=chosen!==undefined;
+ return `<div class="qbox" id="q${q.id}"><span class="pill">Thử thách ${i+1} · 5 điểm</span><h3>${q.question}</h3>${q.choices.map((c,j)=>`<label class="choice"><input type="radio" name="q${q.id}" value="${j}" ${chosen===j?'checked':''} ${locked?'disabled':''}>${String.fromCharCode(65+j)}. ${c}</label>`).join('')}<button ${locked?'disabled':''} onclick="check(${q.id})">Kiểm tra đáp án</button><div class="feedback ${locked?'good':''}" id="f${q.id}">${locked?'Đã trả lời đúng. '+q.explanation:''}</div></div>`;
+}
+function check(id){
+ const q=Q.find(x=>x.id===id);const s=document.querySelector(`input[name="q${id}"]:checked`);const f=$('f'+id);
+ if(!s){f.textContent='Hãy chọn một phương án trước khi kiểm tra.';f.className='feedback bad';return}
+ if(Number(s.value)===q.answer){
+   state.answers[id]=Number(s.value);state.scores[q.room]=(state.scores[q.room]||0)+q.points;
+   f.textContent='Chính xác! '+q.explanation;f.className='feedback good';
+   document.querySelectorAll(`input[name="q${id}"]`).forEach(x=>x.disabled=true);
+   $('q'+id).querySelector('button').disabled=true;
+   save();checkRoom(q.room);
+ }else{f.textContent='Chưa chính xác. Hãy xem lại mô hình, dữ kiện và thử lại.';f.className='feedback bad'}
+}
+function checkRoom(room){
+ let qs=Q.filter(q=>q.room===room);
+ if(qs.every(q=>state.answers[q.id]!==undefined)){
+   state.done[room]=true;
+   let idx=rooms.findIndex(r=>r.id===room);state.unlocked=Math.max(state.unlocked,Math.min(4,idx+1));
+   save();$('roomfinish').classList.add('success');$('roomscore').textContent='Hoàn thành! Điểm căn phòng: '+(state.scores[room]||0)+'/20. '+(idx<4?'Căn phòng tiếp theo đã được mở khóa.':'Em đã giải cứu thành công phòng thí nghiệm Hydrocarbon!');
+ }
+}
+function exportCSV(){
+ let rows=[['Ma_hoc_sinh_nhom','Lop','Ho_ten_nhom','Tong_diem','Phong_1','Phong_2','Phong_3','Phong_4','Phong_5','So_cau_dung','Tong_so_cau']];
+ rows.push([state.student||'',state.className||'',state.names||'',Object.values(state.scores).reduce((a,b)=>a+b,0),...rooms.map(r=>state.scores[r.id]||0),Object.keys(state.answers).length,Q.length]);
+ let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ket_qua_escape_room_hydrocarbon.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function resetAll(){if(!confirm('Xóa toàn bộ kết quả lượt chơi lưu trên thiết bị này?'))return;localStorage.removeItem('hydrocarbonEscapeV2');state={student:'',className:'',names:'',answers:{},scores:{},unlocked:0,done:{}};$('game').style.display='none';$('identity').classList.remove('hidden');alert('Đã xóa dữ liệu trên thiết bị này.')}
+load();if(state.student){$('student').value=state.student;$('className').value=state.className||'';$('names').value=state.names||''}
+</script></body></html>
